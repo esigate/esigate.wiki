@@ -1,0 +1,7 @@
+* DONE - rename all packages to org.esigate.* instead of net.webassembletool.*
+* DONE - remove projects webassembletool-staticassembly-archetype, webassembletool-staticassembly-plugin subprojects. These projects should have their own svn or branch but not modules of ESIGate project
+* DONE - put OSCache cache implementation in a separate module and write a very simple default implementation in core project : somtehing like this : http://fr.w3support.net/index.php?db=so&id=224868
+* TARGET Esigate5  - unify taglib syntax with ESI tags support [[ESI syntax and ESIGate extensions]]
+* DONE - release on Maven central repository
+
+See roadmap (http://sourceforge.net/apps/mantisbt/webassembletool/roadmap_page.php)
