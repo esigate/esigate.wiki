@@ -1,0 +1,11 @@
+'''The most important thing to know is that any change to the main code MUST be tracked in Mantis'''
+
+Main code means that you don\'t have to create an item for improving website or adding unit tests, but it could be better to do so in some cases.
+
+
+* Ensure you are starting to work on an existing bug (if no, create it).
+* Update target version if necessary. Remember : an open bug MUST have a target version for a future release.
+* Fix the bug
+* Add a link to the bug in the commit message
+* Move the target version to the next release
+* Mark the bug as resolved
