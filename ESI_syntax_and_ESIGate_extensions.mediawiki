@@ -1,0 +1,188 @@
+{| border=\"1\"
+|-
+! function
+! old syntax with taglib
+! old syntax with proxy mode
+! ESI syntax (official)
+! Proposal : unified syntax between taglib and proxy mode, ESI + some Akamai extensions + custom extensions
+|-
+| include a page
+| <w:includeblock page=\"...\"  provider=\"...\" />
+| &lt;!--$includeblock$aggregated2$block.html$--&gt;...&lt;!--$endincludeblock$--&gt;
+| <esi:include src=\"URI\" />
+| <esi:include src=\"URI\" />
+|-
+| include a page, externalize base uri in a configuration file
+| <w:includeblock page=\"...\" provider=\"...\" />
+| &lt;!--$includeblock$aggregated2$block.html$--&gt;...&lt;!--$endincludeblock$--&gt;
+| 
+| <esi:include src=\"$PROVIDER(...)URI\" />
+|-
+| include a block in a page
+| <w:includeblock page=\"...\" name=\"...\" provider=\"...\" />
+| &lt;!--$includeblock$aggregated2$block.html$myblock$--&gt;...&lt;!--$endincludeblock$--&gt;
+| 
+| <esi:include src=\"URI\" fragment=\"NAME\" />
+|-
+| alternate uri
+| 
+| 
+| <esi:include src=\"URI\" alt=\"URI\" />
+| <esi:include src=\"URI\" alt=\"URI\" />
+|-
+| include a block and copy the query string
+| <w:includeblock addQuery=\"true/false\" />
+| 
+| <esi:include src=\"http ://example.com/search?$(QUERY_STRING)\"/>
+| <esi:include src=\"http ://example.com/search?$(QUERY_STRING)\"/>
+|-
+| include a block, display the error page in case of an error
+| <w:includeblock displayErrorPage=\"true/false\" />
+| 
+| 
+| <esi:include src=\"URI\" onerror=\"display\" />
+|-
+| include a block, ignore errors
+| 
+| 
+| <esi:include src=\"URI\" onerror=\"continue\" />
+| <esi:include src=\"URI\" onerror=\"continue\" />
+|-
+| include a block, rewrite absolute urls in href or src attributes
+| <w:includeblock parseAbsoluteUrl=\"true/false\" />
+| 
+| 
+| <esi:include src=\"URI\" rewriteabsoluteurl=\"true\" />
+|-
+| include a template
+| <w:includetemplate page=\"...\" name=\"...\" provider=\"...\" />
+| &lt;!--$includetemplate$aggregated2$template.html$--&gt;...&lt;!--$endincludetemplate$--&gt;
+| 
+| <esi:include src=\"URI\" fragment=\"NAME\" />
+|-
+| replace a block inside a template
+| <w:includeparam name=\"...\">...</w:includeparam>
+| &lt;!--$beginput$content$--&gt;...&lt;!--$endput$--&gt;
+| 
+| <esi:replace fragment=\"NAME\">...</esi:replace>
+|-
+| replace a regular expression inside a template
+| <w:replace expression=\"...\">...</w:replace>
+| 
+| 
+| <esi:replace expression=\"regular expression\">replacement (can use variables)</esi:replace>
+|-
+| insert a base tag with original href
+| <w:includeBase page=\"...\" provider=\"...\" />
+| 
+| 
+| no more supported
+|-
+| add a parameter to the url while calling a block or template
+| <w:parameter parameter=\"...\">...</w:parameter>
+| &lt;!--$includeblock$aggregated2$block.html?id=$(myattributid)$myblock$--&gt;...&lt;!--$endincludeblock$--&gt;
+| 
+| <esi:include src=\"URL?attribute=$(myattributid)\" />
+|-
+| build a url using variables
+| 
+| &lt;!--$includeblock$aggregated2$$(myblock)$myblock$--&gt;...&lt;!--$endincludeblock$--&gt;
+| 
+| <esi:include src=\"http ://example.com/search?$(variable)\"/> (while using the taglib, all java variables defined into application scope are available)
+|-
+| define what to display in case of an error depending on the http code
+| <w:errorDefinition errorCode=\"...\">...</w:errorDefinition>
+| 
+| 
+| <esi:try><esi:attempt>...</esi:attempt><esi:except code=\"404\">...</esi:except><esi:except code=\"500\">...</esi:except><esi:except>...</esi:except><:esi:try>
+|-
+| define what to display in case of any error code
+| <w:defaultError>...</w:defaultError>
+| 
+| <esi:try><esi:attempt>...</esi:attempt><esi:except>...</esi:except><:esi:try>
+| <esi:try><esi:attempt>...</esi:attempt><esi:except>...</esi:except><:esi:try>
+|-
+| define a block
+| <w:block name=\"...\">...</w:block>
+| &lt;!--$beginblock$myblock$--&gt;...&lt;!--$endblock$myblock$--&gt;
+| 
+| <esi:fragment name=\"NAME\"\">...</esi:fragment>
+|-
+| define a block store separately in the cache with its own URI
+| 
+| 
+| <esi:inline name=\"URI\" fetchable=\"{yes  no}\">...</esi:inline>
+| <esi:inline name=\"URI\" fetchable=\"{yes  no}\">...</esi:inline>
+|-
+| define a template
+| &lt;!--$begintemplate$mytpl$--&gt;...&lt;!--$endtemplate$mytpl$--&gt;
+| 
+| 
+| <esi:fragment name=\"NAME\"\">...</esi:fragment>
+|-
+| define a replacable part inside a template
+| <w:param name=\"...\">...</w:param>
+| &lt;!--$beginparam$content$--&gt;...&lt;!--$endparam$content$--&gt;
+| 
+| <esi:fragment name=\"NAME\"\">...</esi:fragment>
+|-
+| comment that will be removed by the processor
+| 
+| 
+| <esi:comment text=\"...\" />
+| <esi:comment text=\"...\" />
+|-
+| a block that will be removed byt the processor
+| 
+| 
+| <esi:remove> ... </esi:remove>
+| <esi:remove> ... </esi:remove>
+|-
+| a block that will be uncommented byt the processor
+| 
+| 
+| &lt;!--esi ...--&gt;
+| &lt;!--esi ...--&gt;
+|-
+| variables substitution
+| 
+| 
+| <esi:vars> ... </esi:vars>
+| <esi:vars> ... </esi:vars>
+|-
+| conditions
+| 
+| 
+| <esi:choose> <esi:when test=\"...\"> ... </esi:when> <esi:when test=\"...\"> ... </esi:when> <esi:otherwise> ... </esi:otherwise> </esi:choose>
+| <esi:choose> <esi:when test=\"...\"> ... </esi:when> <esi:when test=\"...\"> ... </esi:when> <esi:otherwise> ... </esi:otherwise> </esi:choose>
+|-
+| ttl
+| 
+| 
+| <esi:include src=\"\" ttl=\"1h\" /> (non standard Akamai)
+| <esi:include src=\"\" ttl=\"1h\" />
+|-
+| maxwait
+| 
+| 
+| <esi:include src=\"\" maxwait=\"2000\" /> (non standard Akamai)
+| <esi:include src=\"\" maxwait=\"2000\" />
+|-
+| no-store
+| 
+| 
+| <esi:include src=\"\" no-store=\"on\" /> (non standard Akamai)
+| <esi:include src=\"\" no-store=\"on\" />
+|-
+| xsl transformation
+| <w:includexml source=\"...\" template=\"...\" />
+| 
+| <esi:include src=\"a.xml\" dca=\"xslt\" stylesheet=\"s.xsl\">...</esi:include> (non standard Akamai)
+| <esi:include src=\"a.html\" stylesheet=\"s.xsl\">...</esi:include> (works with xml and html, stylesheet should be searched first as a local resource and only if not found, on the remote server)
+|-
+| xpath extraction
+| <w:includexml source=\"...\" xpath=\"...\" />
+| 
+| 
+| <esi:include src=\"...\" xpath=\"...\" />
+|}
