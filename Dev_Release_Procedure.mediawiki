@@ -1,0 +1,102 @@
+TODO.
+
+== Pre release steps ==
+* Make sure the documentation (xdoc) has been updated with the new features
+* Make sure that everything is working with mvn clean install (in order to check all the unit and integration tests)
+* Create the next version in Mantis bug tracker (if necessary)
+* Ensure all bugs with were targeting the release are fixed. If not, ask yourself if you should really release this version. If you choose to continue, move all remaining bugs to the next version.
+
+== Building release artifacts ==
+Release is managed by Maven (maven-release-plugin). During build artifacts (like distributions, jars, reports) are created and uploaded to the servers.
+Releases are done on Maven central repository using Sonatype staging repository. All details here: https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide
+
+The release can be done using maven 3.x or 2.2.1. If you are using maven 3.x site deployment will not work properly so you will have to do it afterwards using maven 2.2.1. (nricheton : is this still true ?)
+
+=== Setup GPG key for jar signing ===
+All deployed artifacts should be signed. See https://docs.sonatype.org/display/Repository/How+To+Generate+PGP+Signatures+With+Maven for details about GPG keys generation and their usage with maven.
+Also useful link is http://www.vertigrated.com/blog/2011/03/releasing-maven-artifacts-to-central-repository-through-sonatype/
+
+=== Setup settings.xml ===
+In order to be authorized to deploy on SourceForge servers, you will need to configure your login and password.
+For Sonatype servers (snapshots and staging) you will also need to configure your Sonatype JIRA login and password.In addition to having a JIRA account you must ask for an authorization to deploy on EsiGate repository by adding a commend to the initial JIRA ticket here: https://issues.sonatype.org/browse/OSSRH-2673
+
+Then add following lines under settings/servers or your \'\'\'\'\'$USER_HOME/.m2/settings.xml\'\'\'\'\':
+
+<pre>
+    <server>
+        <id>esigate-site</id>
+        <username>SOURCEFORGE_LOGIN,webassembletool</username>
+        <password>SOURCEFORGE_PASSWORD</password>
+        <filePermissions>664</filePermissions>
+        <directoryPermissions>775</directoryPermissions>
+    </server>
+    <server>
+        <id>sonatype-nexus-staging</id>
+        <username>SONATYPE_JIRA_LOGIN</username>
+        <password>SONATYPE_JIRA_PASSWORD</password>
+    </server>
+    <server>
+        <id>sonatype-nexus-snapshots</id>
+        <username>SONATYPE_JIRA_LOGIN</username>
+        <password>SONATYPE_JIRA_PASSWORD</password>
+    </server>
+</pre>
+
+
+=== Store sourceforge server\'s ssh keys locally ===
+During build you will connect to sourceforge servers via SSH. In order to do that you need to keep public SSH keys in your local storage in \'\'\'\'\'$USER_HOME/.ssh/known_hosts\'\'\'\'\' file.
+To ensure that required keys are there execute following commands:
+<pre>
+$ssh web.sourceforge.net
+$ssh frs.sourceforge.net
+</pre>
+
+After you\'ll be prompted for password it is safe to abort commands.
+
+=== Perform release ===
+Maven site plugin use the scp protocol to upload the site. You have to create/connect to the sourceforge shell before releasing the project.
+<pre>
+$ssh -t USER,webassembletool@shell.sourceforge.net create
+</pre>
+
+Be sure to substitute your SourceForge.net login username for USER. You have to keep the session open until the end of the release process.
+
+
+Then execute the two commands:
+<pre>
+$mvn release:prepare -DpreparationGoals=\"clean install\"
+$mvn release:perform
+</pre>
+
+Run these commands using a command prompt (not in Eclipse). You will be asked your PGP passphrase.
+
+=== Troubleshooting ===
+In case of a problem, your may have to start it all over again. Before you will have to rollback your release.
+
+<pre>
+$mvn release:rollback
+</pre>
+
+After that you may have to remove manually the tag created in svn.
+
+If the package has not been uploaded to SourceForge site, you can do it manually by checking out the released version of \"esigate-distribution\" and deploying it
+
+<pre>
+$mvn deploy -Prelease
+</pre>
+
+Dont forget to drop the staging repository afterwards.
+
+== Releasing to Maven central repository  ==
+You will still have to make some operations on Sonatype Nexus repository: close and release the staging repository. For that you have to connect to the repository and log in using your JIRA account: https://oss.sonatype.org/
+
+More details here: https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8.ReleaseIt
+
+
+== Post release steps ==
+* Set version as \"released\" in Mantis
+* Set status for all resolved Mantis tickets to \"closed\" and set fixed version
+* Check that the new version is released on Maven central repository (it may take a few hours after releasing on the staging repository)
+* Check that the site has been deployed at this address: http://www.esigate.org/ (if you still see the old version, try F5 on your browser)
+* Check that the download package has been correctly uploaded: https://sourceforge.net/projects/webassembletool/files/
+* Mail both user and devel mailing list annoncing the new release
