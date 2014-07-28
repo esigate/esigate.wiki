@@ -20,7 +20,7 @@ Also useful link is http://www.vertigrated.com/blog/2011/03/releasing-maven-arti
 In order to be authorized to deploy on SourceForge servers, you will need to configure your login and password.
 For Sonatype servers (snapshots and staging) you will also need to configure your Sonatype JIRA login and password.In addition to having a JIRA account you must ask for an authorization to deploy on EsiGate repository by adding a commend to the initial JIRA ticket here: https://issues.sonatype.org/browse/OSSRH-2673
 
-Then add following lines under settings/servers or your \'\'\'\'\'$USER_HOME/.m2/settings.xml\'\'\'\'\':
+Then add following lines under settings/servers or your '''''$USER_HOME/.m2/settings.xml''''':
 
 <pre>
     <server>
@@ -43,15 +43,15 @@ Then add following lines under settings/servers or your \'\'\'\'\'$USER_HOME/.m2
 </pre>
 
 
-=== Store sourceforge server\'s ssh keys locally ===
-During build you will connect to sourceforge servers via SSH. In order to do that you need to keep public SSH keys in your local storage in \'\'\'\'\'$USER_HOME/.ssh/known_hosts\'\'\'\'\' file.
+=== Store sourceforge server's ssh keys locally ===
+During build you will connect to sourceforge servers via SSH. In order to do that you need to keep public SSH keys in your local storage in '''''$USER_HOME/.ssh/known_hosts''''' file.
 To ensure that required keys are there execute following commands:
 <pre>
 $ssh web.sourceforge.net
 $ssh frs.sourceforge.net
 </pre>
 
-After you\'ll be prompted for password it is safe to abort commands.
+After you'll be prompted for password it is safe to abort commands.
 
 === Perform release ===
 Maven site plugin use the scp protocol to upload the site. You have to create/connect to the sourceforge shell before releasing the project.
@@ -64,7 +64,7 @@ Be sure to substitute your SourceForge.net login username for USER. You have to 
 
 Then execute the two commands:
 <pre>
-$mvn release:prepare -DpreparationGoals=\"clean install\"
+$mvn release:prepare -DpreparationGoals="clean install"
 $mvn release:perform
 </pre>
 
@@ -79,7 +79,7 @@ $mvn release:rollback
 
 After that you may have to remove manually the tag created in svn.
 
-If the package has not been uploaded to SourceForge site, you can do it manually by checking out the released version of \"esigate-distribution\" and deploying it
+If the package has not been uploaded to SourceForge site, you can do it manually by checking out the released version of "esigate-distribution" and deploying it
 
 <pre>
 $mvn deploy -Prelease
@@ -94,8 +94,8 @@ More details here: https://docs.sonatype.org/display/Repository/Sonatype+OSS+Mav
 
 
 == Post release steps ==
-* Set version as \"released\" in Mantis
-* Set status for all resolved Mantis tickets to \"closed\" and set fixed version
+* Set version as "released" in Mantis
+* Set status for all resolved Mantis tickets to "closed" and set fixed version
 * Check that the new version is released on Maven central repository (it may take a few hours after releasing on the staging repository)
 * Check that the site has been deployed at this address: http://www.esigate.org/ (if you still see the old version, try F5 on your browser)
 * Check that the download package has been correctly uploaded: https://sourceforge.net/projects/webassembletool/files/
