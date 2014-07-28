@@ -46,9 +46,9 @@ http://fr.slideshare.net/FranoisXavierBonnet/esi-gate-dev-meeting-4-21-112013
 
 This is a community-managed list of sites using ESIGate. If you are using ESIGate internally or for publicly available websites, please consider adding your name/site name here.
 
-* [http://www.idmacif.fr/ idmacif.fr] : (from http://www.smile.fr/Clients/References-par-domaine/Banque-Assurance-et-Finance/idmacif)
-* \"one of the largest e-merchant site in Europe\" (from http://chicago2011.drupal.org/sessions/architecture-legacy-mashup-drupal-massive-b2c-website)
-* [http://www.meformer.org/ Carif-Oref] : (from http://www.smile.fr/Clients/References-par-domaine/Public-et-Collectivites/Carif-Oref)
+* [http://www.idmacif.fr/ idmacif.fr] : (from [http://www.smile.fr/Clients/References-par-domaine/Banque-Assurance-et-Finance/idmacif])
+* "one of the largest e-merchant site in Europe" (from [http://chicago2011.drupal.org/sessions/architecture-legacy-mashup-drupal-massive-b2c-website])
+* [http://www.meformer.org/ Carif-Oref] : (from [http://www.smile.fr/Clients/References-par-domaine/Public-et-Collectivites/Carif-Oref])
 
 == Compatibility list == 
 
