@@ -82,7 +82,7 @@ After that you may have to remove manually the tag created in svn.
 If the package has not been uploaded to SourceForge site, you can do it manually by checking out the released version of "esigate-distribution" and deploying it
 
 <pre>
-$mvn deploy -Prelease
+$mvn assembly:assembly wagon:upload -e
 </pre>
 
 Dont forget to drop the staging repository afterwards.
