@@ -1,6 +1,9 @@
 <big>Welcome ESIGate wiki pages</big>
 
-[[FAQ]]
+
+== FAQ ==
+
+Frequently Asked Questions : [[FAQ]]
 
 == Developer documentation == 
 
