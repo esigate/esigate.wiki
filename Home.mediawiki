@@ -1,5 +1,6 @@
 <big>Welcome ESIGate wiki pages</big>
 
+[[FAQ]]
 
 == Developer documentation == 
 
