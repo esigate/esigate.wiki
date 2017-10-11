@@ -1,5 +1,3 @@
-TODO.
-
 == Pre release steps ==
 * Make sure the documentation (xdoc) has been updated with the new features
 * Make sure that everything is working with mvn clean install (in order to check all the unit and integration tests)
